@@ -6,6 +6,14 @@
 - 查 `addons/`、`.gdextension`、`.csproj` 和导出预设。C# 项目核对 .NET 版编辑器、SDK、已有构建方式及目标平台支持。以下示例面向 Godot 4，3.x 先查对应版本 API 和命令行选项。
 - 用匹配的编辑器可执行文件替代下文 `godot`，Windows 可用带控制台的版本。运行 `godot --help` 确认参数，部分版本会静默忽略未知参数。见 [Godot 命令行说明](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html)。
 
+## 按空间模式落地
+
+按 [空间约定](dimensions.md) 选一条主路径。以下使用 Godot 4 命名。
+
+- **2D**　用 `CharacterBody2D` 驱动角色、`Area2D` 表示航标范围、`Camera2D` 跟随。俯视场景让脚底参与 Y 排序。用当前世界画布的逆变换换算触点，检查 HUD 所在的 `CanvasLayer` 与世界层分离。
+- **2.5D**　用 `Node3D` 搭景、`CharacterBody3D` 沿合法平面或轨道移动、`Camera3D` 固定观察角。正交时结合 `size` 和 `keep_aspect` 验证横竖屏。每次滑动解算后核对受限轴，前景遮挡与实际阻挡分层。
+- **3D**　第三人称可用 `SpringArm3D` 管理机位距离，排除自身碰撞并测窄巷回位。用 [Camera3D](https://docs.godotengine.org/en/stable/classes/class_camera3d.html) 的 `project_ray_origin` 与 `project_ray_normal` 从实际视口位置取射线，在 `_physics_process` 中执行[空间查询](https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html)。若航标是 `Area3D`，查询需包含区域及对应掩码。
+
 ## 纵向打通一次点灯
 
 1. 把可复用航标做成场景，根节点持有稳定 `beacon_id`，子节点分管可见物、交互区、声光。关卡实例只覆盖位置和配置。若重复编辑同一 `.tscn`，指定一人合并。

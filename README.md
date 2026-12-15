@@ -1,6 +1,6 @@
 # Game Creator · 多 Agent 游戏制作 Skill
 
-让一个主 Agent 负责目标、排序和集成，让子 Agent 并行做玩法、数值、视听、程序与独立验收。可以从一张技能表开始，也可以把一个点子推进到可玩的第一关。
+主 Agent 负责目标、排序和集成，子 Agent 并行做玩法、数值、视听、程序与独立验收。支持 **2D、2.5D 和 3D**，可为横屏、竖屏和自由窗口分别设计镜头、操作与反馈。
 
 **[进入 Skill](skills/game-creator/SKILL.md)** · [制作计划模板](skills/game-creator/assets/production-plan.md) · [《灯塔邮差》案例](skills/game-creator/references/lighthouse.md) · [自动化测试](tests/test_skill.py)
 
@@ -22,11 +22,25 @@ New-Item -ItemType Directory -Force -Path (Split-Path $target) | Out-Null
 Copy-Item -LiteralPath skills/game-creator -Destination $target -Recurse
 ```
 
-重启 Codex 后用 `$game-creator` 调用。可用的子 Agent 数、引擎、资产生成与设备测试能力取决于宿主环境。不能并行时按相同分工串行推进。阅读指南无需 Python，随附的配表实验用 Python 3.9+ 标准库。
+重启 Codex 后用 `$game-creator` 调用。可用的子 Agent 数、引擎、资产生成与设备测试能力取决于宿主环境。不能并行时按相同分工串行推进。阅读指南无需 Python，配表实验和画布预检用 Python 3.9+ 标准库。
+
+## 空间、平台与手感
+
+| 选择 | 工作流如何落地 |
+|---|---|
+| [2D](skills/game-creator/references/dimensions.md#2d-路径) | 横版、俯视与等距地图，精灵排序、二维碰撞、像素缩放与拾取 |
+| [2.5D](skills/game-creator/references/dimensions.md#25d-路径) | **底层使用真实 3D 场景**，按玩法约束相机、移动平面或轨道，处理深度、光照、遮挡和交互 |
+| [3D](skills/game-creator/references/dimensions.md#3d-路径) | 第一或第三人称、自由视角、高差与寻路、镜头避障和根运动 |
+| [目标平台与方向](skills/game-creator/references/platforms.md) | 手机、平板、桌面、Web、小游戏、主机与掌机等。按握姿、安全区、输入和性能预算规划横屏、竖屏或双向布局 |
+| [打击感与操作反馈](skills/game-creator/references/impact.md) | 轻重、多段、落空、闪避、防御、暴击、免疫、受击，以及移动、采集、建造、解谜和界面反馈 |
 
 ## 直接试试
 
 **整项目**　`$game-creator 用 Godot 4 做一款俯视角夜航送信游戏。请派子 Agent 并行做关卡、美术和独立 QA。先实现能投递、失败后可恢复的第一关，给我运行入口和测试结果。`
+
+**跨屏适配**　`$game-creator 用 Unity 做 2.5D 平台跳跃，角色在 3D 场景里沿固定平面移动。首发 Android 竖屏，兼容 PC 横屏。让关卡和 UI 子 Agent 分别检查预警距离与拇指遮挡，再用同一关复测。`
+
+**手感**　`$game-creator 调整 3D 动作游戏的轻击、重击、多段、落空和破防。给出可以对照测试的停顿、受击姿势、镜头、音效与触觉参数，验证关闭震屏后仍能分辨结果。`
 
 **策划**　`$game-creator 只出设计稿。为一款每局 6 分钟的经营游戏排 5 分钟、30 分钟、第一天、第二天和第七天进度。推算资源缺口，并说明砍掉一半工期时保留什么。`
 
@@ -46,6 +60,16 @@ Copy-Item -LiteralPath skills/game-creator -Destination $target -Recurse
 | 美术与动效 | [角色原画与风格一致性](skills/game-creator/references/art-direction.md) · [场景与技术美术](skills/game-creator/references/environment.md) · [帧动画与 Spine](skills/game-creator/references/animation-2d.md) · [3D 动画](skills/game-creator/references/animation-3d.md) · [特效与音频](skills/game-creator/references/vfx-audio.md) |
 | 研发 | [共用规则、存档与移植](skills/game-creator/references/engineering.md) · [Godot](skills/game-creator/references/godot.md) · [Unity](skills/game-creator/references/unity.md) · [Web](skills/game-creator/references/web.md) · [AI、程序化内容与多人社交](skills/game-creator/references/online-ai.md) |
 | 体验、质量与发行 | [UX、无障碍与本地化](skills/game-creator/references/ux.md) · [QA](skills/game-creator/references/qa.md) · [玩家研究与量化](skills/game-creator/references/research.md) · [商业评估与发行运营](skills/game-creator/references/release.md) |
+
+## 检查横竖屏裁切
+
+这条命令检查 1600×900 设计稿在两种屏幕居中铺满时，右侧路标能否完整显示。第二个视口上下各留 60 单位安全边距。参数使用同一套视口单位。
+
+```sh
+python skills/game-creator/scripts/viewport.py --design 1600x900 --mode cover --view 1920x1080 --view 900x1600@0,60,0,60 --protect 1200,350,160,120
+```
+
+横屏通过，竖屏右侧越界，预期退出码为 1。把保护框移到 `720,350,160,120` 再跑，两端都通过。此工具检查居中等比画布和正交平面，透视相机与真实触控另做实机验证。详见 [四种缩放策略与输入映射](skills/game-creator/references/platforms.md)。
 
 ## 跑一轮数值实验
 

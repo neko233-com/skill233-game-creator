@@ -1,6 +1,7 @@
 """Behavioral checks for the bundled fixture and integrity checks for the skill."""
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -116,6 +117,19 @@ class ConfigTests(unittest.TestCase):
 
 
 class PackageTests(unittest.TestCase):
+    def test_standalone_install(self):
+        # A copied skill must work without the host repository or game checkout.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            copied = shutil.copytree(SKILL, root / "game-creator")
+            for name, args in [
+                ("game_config.py", ["check", str(copied / "assets" / "lighthouse.json")]),
+                ("viewport.py", ["--design", "1600x900", "--view", "390x844", "--mode", "cover",
+                                 "--protect", "720,350,160,120"]),
+            ]:
+                subprocess.run([sys.executable, "-I", str(copied / "scripts" / name), *args],
+                               cwd=root, check=True, capture_output=True, timeout=10)
+
     def test_reachable_resources(self):
         seen = set()
         queue = [SKILL / "SKILL.md"]

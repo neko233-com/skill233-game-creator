@@ -1,5 +1,7 @@
 # Web 游戏实现与验收
 
+新立项或切换库时先按 [Web 框架指南](web-frameworks.md) 区分 PixelJS、PixiJS、Phaser、Three.js、Babylon.js 与 Canvas。核对谁推进模拟、谁负责渲染、时间参数是秒还是毫秒。
+
 适用于浏览器原生、Canvas、WebGL 和 Web 游戏框架。Unity 或 Godot 的浏览器导出沿用原引擎构建流程，这里补充浏览器端验证。
 
 ## 识别入口
@@ -40,6 +42,8 @@ npm run preview
 预览服务就绪后在另一终端执行现有端到端脚本，例如将 `npm run e2e -- --trace retain-on-failure` 用于指向 Playwright 的脚本。参考 [Playwright CLI](https://playwright.dev/docs/test-cli)。纯静态项目若有 Python 3，可在只含可公开静态文件的构建目录执行 `python -m http.server 8080 --bind 127.0.0.1`。结束后停止本次启动的临时服务。
 
 ## 实机与自动化检查
+
+若同时提供 WebSocket 战斗服务，分别核对开发与预览服务器的升级路由、类型和实际可用性。Vite 插件拿到的服务器类型可能覆盖多种协议，按已验证类型接入。打包后的静态目录通常只含客户端。启动候选构建后真实发命令、看回包和结算，另测缺服务时能否提示并返回本地模式。
 
 | 检查 | 动作和断言 | 失败时收集 |
 |---|---|---|

@@ -4,6 +4,17 @@
 
 **[进入 Skill](skills/game-creator/SKILL.md)** · [制作计划模板](skills/game-creator/assets/production-plan.md) · [《灯塔邮差》案例](skills/game-creator/references/lighthouse.md) · [自动化测试](tests/test_skill.py)
 
+## 可玩项目与框架参考
+
+[《绯云录》Web 2.5D 游戏](https://github.com/neko233-com/skill233-game-demo) 在独立公开仓库。它用 Three.js、TypeScript 和 WebSocket 实现三波战斗、引导、技能前后摇、升级与结算。安装本 Skill 或克隆本仓库都不会下载游戏源码、素材与依赖。
+
+- [按引擎选框架](skills/game-creator/references/frameworks.md)　Godot、Unity、Cocos Creator、Unreal 的时钟、输入、网络和测试接入。
+- [Web 方案](skills/game-creator/references/web-frameworks.md)　分别对照 PixelJS、PixiJS、Phaser、Three.js、Babylon.js 与 Canvas 2D，按渲染需求和项目版本选择。
+- [战斗工程](skills/game-creator/references/combat-runtime.md)　MVC 边界、ECS 系统顺序、固定 Tick、命令缓存、快照、权威同步和回放验证。
+- [验收模板](skills/game-creator/assets/acceptance.md)　开发期间只跑改动相关的局部检查，所有约定功能接入后再做完整回归和视觉验收。
+
+维护指南时按引擎与版本记录实测差异。当前三维 Web 案例实际运行的是 Three.js；其他方案提供选型、文档入口和局部验证方法。
+
 ## 安装
 
 仓库里只有一个 Skill。将 [skills/game-creator](skills/game-creator) 整个目录复制到宿主的技能目录，保留内部结构。以 Codex 为例，可以直接使用以下请求。

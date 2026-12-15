@@ -1,6 +1,6 @@
 ---
 name: game-creator
-description: 组织多 Agent 制作 2D、2.5D（三维场景）与 3D 游戏。用于玩法剧情、进度引导、数值技能、视听、打击反馈、Godot、Unity 和 Web 游戏开发、PixelJS / PixiJS 等框架选型、MVC 与 ECS 战斗、固定 Tick 和联网同步、PC 与移动端开发、全平台移植、横竖屏与 UI 适配、提示色、文字高亮和多语言自适应、测试与视觉验收。
+description: 多 Agent 制作 2D、2.5D 与 3D 游戏。用于玩法剧情、引导数值、角色场景、审美与 UI、镜头表演、Shader、BGM 和音效、打击感、Godot、Unity、Web（含 PixelJS 与 PixiJS）开发、MVC 和 ECS 战斗、固定 Tick 与可选同步、跨平台适配、提示色与文字高亮、打包、性能和视觉验收。
 ---
 
 # Game Creator
@@ -16,6 +16,9 @@ description: 组织多 Agent 制作 2D、2.5D（三维场景）与 3D 游戏。�
 
 ## 开发与测试节奏
 
+- **默认单机，只有用户明确要求才启用联网。** 保留可测试的输入、Tick 和快照边界。默认路径不增加联网入口、战斗连接、账号或服务依赖。已有可选联网能力保留在显式开关后，分开测试默认断网游玩和显式开启。不要擅自移除既有项目依赖的线上功能。
+- 让美术负责人用 [艺术验收](references/art-review.md) 把关文案、画面、图标、颜色和声音。复核实机中的主体与操作辨识，去掉不属于当前世界或玩法的模板化装饰。
+
 - 开工前按 [引擎选型](references/frameworks.md) 确认已有版本与框架。Web 项目核对 [包名与主循环](references/web-frameworks.md)。实时战斗优先将 [MVC、ECS、固定 Tick 与同步](references/combat-runtime.md) 的边界写进共享契约。保留单一模拟时钟和可重放输入。
 - 按本次承诺列功能清单。完整游戏切片应打通启动、上手、核心选择、行动反馈、失败恢复、目标达成、结算与重玩。每个交互都要改变真实状态或清楚解释拒绝。按需验证引导、成长、设置和存档。不得用固定结果、空按钮或演出替代规则与服务。
 - **开发期间只跑局部测试**，包括改动涉及的单元、接口、场景和局部截图。主 Agent 确认约定功能都已接入后，再用同一候选版本做完整构建、回归和 [视觉验收](references/qa.md)。可用 [验收记录](assets/acceptance.md) 跟踪。发现问题先局部复现和修正，再重跑完整验收。
@@ -29,6 +32,8 @@ description: 组织多 Agent 制作 2D、2.5D（三维场景）与 3D 游戏。�
 - **反馈与手感**　用 [打击感与操作反馈](references/impact.md) 拆开输入、判定、结果、恢复。为关键动作设计成功、失败和中断反馈，约定时间基准、镜头、音画、触觉和减弱效果方案。先对比可重复的小样再批量制作。
 
 ## 适配与移植
+
+- **默认只选一种游玩方向**。按用户与项目约定确定横屏或竖屏，另一方向验证提示、暂停、输入清理与恢复。仅明确要求双向才制作两套玩法布局。若有独立 `$device-adaptation`，设备专项可交给它；单装本 Skill 按 [平台指南](references/platforms.md) 也能执行。
 
 - 按目标读 [PC 桌面](references/desktop.md) 或 [移动端](references/mobile.md)。要求 [全平台](references/cross-platform.md) 时先列目标和支持程度，由各端 Agent 用同一条玩家路径检验不同输入、布局、性能和恢复。共用规则与事件，端侧交互按使用场景设计。
 - UI 沿用用户美术母版。需要选色时按 [提示色与辨识](references/palette.md) 给可替换方案。按 [文字排版](references/adaptive-text.md) 用最终语言和字体实测重排，按 [文字变动高亮](references/text-motion.md) 只强调变化字段，支持连续变化和减少动效。选 [引擎 UI 接入点](references/ui-engines.md) 实现。
@@ -52,6 +57,10 @@ description: 组织多 Agent 制作 2D、2.5D（三维场景）与 3D 游戏。�
 | 场景、光照、材质、关卡可读性 | [场景和技术美术](references/environment.md) |
 | 动作、切图、骨骼、蒙皮与导入 | [2D 帧动画与 Spine](references/animation-2d.md) · [3D 动画](references/animation-3d.md) |
 | 反馈时序、粒子、音效、动态音乐 | [特效与音频](references/vfx-audio.md) |
+| 摄像机、运镜、震动、转场和表演 | [镜头调度](references/camera.md) |
+| 材质、光照、技能预警、降级 | [Shader](references/shaders.md) |
+| BGM、音色、音频总线、混音与试听 | [音乐与声音](references/music.md) |
+| 帧率、内存、发热、发布包与离线启动 | [性能](references/performance.md) · [打包与安装](references/packaging.md) |
 | HUD、输入、无障碍、翻译与多端体验 | [UX 与本地化](references/ux.md) |
 | 程序、网络、性能、存档、移植、其他引擎 | [工程](references/engineering.md) → [Godot](references/godot.md) / [Unity](references/unity.md) / [Web](references/web.md) |
 | NPC、程序化内容、多人社交与社区 | [AI 与在线玩法](references/online-ai.md) |

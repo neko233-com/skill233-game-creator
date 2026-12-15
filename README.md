@@ -1,6 +1,6 @@
 # Game Creator · 多 Agent 游戏制作 Skill
 
-主 Agent 负责目标、排序和集成，子 Agent 并行做玩法、数值、视听、程序与独立验收。支持 **2D、2.5D 和 3D**，可为横屏、竖屏和自由窗口分别设计镜头、操作与反馈。
+主 Agent 负责目标、排序、审美和集成，子 Agent 并行做玩法、数值、视听、程序与独立验收。支持 **2D、2.5D 和 3D**。游戏默认单机，按项目选横屏或竖屏一种游玩方向。只有明确要求时才启用联网或双向游玩。
 
 **[进入 Skill](skills/game-creator/SKILL.md)** · [制作计划模板](skills/game-creator/assets/production-plan.md) · [《灯塔邮差》案例](skills/game-creator/references/lighthouse.md) · [自动化测试](tests/test_skill.py)
 
@@ -17,6 +17,12 @@
 
 ## PC、移动端与全平台适配
 
+[Device Adaptation · 独立设备适配 Skill](skills/device-adaptation/SKILL.md) 可单装。处理方向、安全区、折叠屏、分屏、输入与暂停恢复。用 [横屏](skills/device-adaptation/assets/landscape.json) 和 [竖屏](skills/device-adaptation/assets/portrait.json) 两份独立样本检查 18 种窗口条件，按项目替换阈值。规划器报告选中的安全窗格或需提示的原因，实际交互和可读性另做视觉验收。
+
+```sh
+python skills/device-adaptation/scripts/plan.py skills/device-adaptation/assets/landscape.json skills/device-adaptation/assets/portrait.json
+```
+
 | 目标 | 建议从这里开始 |
 |---|---|
 | [PC 桌面](skills/game-creator/references/desktop.md) | 窗口、跨屏 DPI、超宽屏、键鼠与手柄、画质、构建和用户数据 |
@@ -31,9 +37,11 @@
 
 ## 安装
 
-仓库里只有一个 Skill。将 [skills/game-creator](skills/game-creator) 整个目录复制到宿主的技能目录，保留内部结构。以 Codex 为例，可以直接使用以下请求。
+两个 Skill 均能独立使用。将 [game-creator](skills/game-creator) 或 [device-adaptation](skills/device-adaptation) 整个目录复制到宿主的技能目录，保留内部结构。以 Codex 为例，可以直接使用以下请求。
 
 > 请使用 $skill-installer 从 https://github.com/neko233-com/skill233-game-creator/tree/main/skills/game-creator 安装 game-creator。
+
+> 请使用 $skill-installer 从 https://github.com/neko233-com/skill233-game-creator/tree/main/skills/device-adaptation 安装 device-adaptation。
 
 也可以通过 GitHub CLI 克隆仓库后手动安装。PowerShell 示例使用默认用户目录，已安装同名 Skill 时会停止覆盖。
 
@@ -60,6 +68,12 @@ Copy-Item -LiteralPath skills/game-creator -Destination $target -Recurse
 | [打击感与操作反馈](skills/game-creator/references/impact.md) | 轻重、多段、落空、闪避、防御、暴击、免疫、受击，以及移动、采集、建造、解谜和界面反馈 |
 
 ## 直接试试
+
+**折叠屏**　`$device-adaptation 这款游戏只横屏游玩。比较书本姿态、上下双屏和连续内屏，验证全屏时旋转暂停、右窗格命中、按住技能被中断和恢复。`
+
+**艺术验收**　`$game-creator 用现有母版统一动作图标、文案和配色，比较两种镜头节奏与配器，验收低画质下的预警 Shader、静音与减弱运镜。给我可安装包与同条件性能对照。`
+
+[艺术把关](skills/game-creator/references/art-review.md) · [运镜和震动](skills/game-creator/references/camera.md) · [Shader](skills/game-creator/references/shaders.md) · [音乐与混音](skills/game-creator/references/music.md) · [性能剖析](skills/game-creator/references/performance.md) · [打包与回滚](skills/game-creator/references/packaging.md)
 
 **整项目**　`$game-creator 用 Godot 4 做一款俯视角夜航送信游戏。请派子 Agent 并行做关卡、美术和独立 QA。先实现能投递、失败后可恢复的第一关，给我运行入口和测试结果。`
 

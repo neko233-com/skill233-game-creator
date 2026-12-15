@@ -4,3 +4,5 @@ __pycache__/
 .DS_Store
 /candidate.json
 /skills/game-creator/candidate.json
+/trial.sqlite*
+/skills/game-creator/trial.sqlite*

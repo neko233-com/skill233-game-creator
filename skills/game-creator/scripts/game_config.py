@@ -5,6 +5,9 @@ import re
 import sys
 from pathlib import Path
 
+CONFIG_SCHEMA = 1
+MAX_INT32 = 2**31 - 1
+
 
 def require(condition, message):
     if not condition:
@@ -30,8 +33,8 @@ def identifier(value, path):
 
 
 def integer(value, path, low=0):
-    require(type(value) is int and low <= value <= 2**31 - 1,
-            f"{path}: expected integer in [{low}, 2147483647]")
+    require(type(value) is int and low <= value <= MAX_INT32,
+            f"{path}: expected integer in [{low}, {MAX_INT32}]")
 
 
 def ref(value, table, path):
@@ -41,7 +44,8 @@ def ref(value, table, path):
 
 def validate(data):
     shape(data, "schema resources events abilities cases", "root")
-    require(type(data["schema"]) is int and data["schema"] == 1, "expected schema 1")
+    require(type(data["schema"]) is int and data["schema"] == CONFIG_SCHEMA,
+            f"expected schema {CONFIG_SCHEMA}")
     for name in ("resources", "abilities", "cases"):
         require(isinstance(data[name], dict) and data[name], f"{name}: expected nonempty object")
         for key in data[name]:

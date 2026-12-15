@@ -15,6 +15,22 @@
 
 维护指南时按引擎与版本记录实测差异。当前三维 Web 案例实际运行的是 Three.js；其他方案提供选型、文档入口和局部验证方法。
 
+## 本地存档、事件和可复用代码
+
+- [本地存储](skills/game-creator/references/persistence.md)　区分偏好、永久进度、局内检查点和缓存，处理多槽、版本迁移、损坏与写入失败。
+- [Event 事件系统](skills/game-creator/references/events.md)　规则提交后再分发，按作用域管理订阅、去重、回放与可靠副作用。
+- [复用与迁移](skills/game-creator/references/reuse.md)　禁止魔法值和散落硬编码。用第二套内容、替代后端及无界面回放验证边界。
+
+**直接运行**　在仓库根目录使用 Python 3.9+，为 [断点实验](skills/game-creator/references/checkpoint.md) 选择独立临时数据库。下面三条命令分别点灯、重启恢复、重传。最后仍有一格油，只有首次发出点灯事件。
+
+```sh
+python skills/game-creator/scripts/checkpoint.py skills/game-creator/assets/lighthouse.json direct 1 q1 --slot pilot --db trial.sqlite
+python skills/game-creator/scripts/checkpoint.py skills/game-creator/assets/lighthouse.json direct --slot pilot --db trial.sqlite
+python skills/game-creator/scripts/checkpoint.py skills/game-creator/assets/lighthouse.json direct 1 q1 --slot pilot --db trial.sqlite
+```
+
+**审查已有项目**　`$game-creator 追踪一次领取奖励，从配置、规则提交、事件到本地存档。修复重复发奖和读档覆盖，换一套奖励数据及存储实现，给我重开验证和可迁移范围。`
+
 ## PC、移动端与全平台适配
 
 [Device Adaptation · 独立设备适配 Skill](skills/device-adaptation/SKILL.md) 可单装。处理方向、安全区、折叠屏、分屏、输入与暂停恢复。用 [横屏](skills/device-adaptation/assets/landscape.json) 和 [竖屏](skills/device-adaptation/assets/portrait.json) 两份独立样本检查 18 种窗口条件，按项目替换阈值。规划器报告选中的安全窗格或需提示的原因，实际交互和可读性另做视觉验收。

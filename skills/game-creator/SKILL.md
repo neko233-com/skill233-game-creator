@@ -1,6 +1,6 @@
 ---
 name: game-creator
-description: 组织多 Agent 制作 2D、2.5D（三维场景）与 3D 游戏。用于玩法剧情、进度引导、数值技能、视听、打击反馈、Godot、Unity 和 Web 游戏开发、PixelJS / PixiJS 等框架选型、MVC 与 ECS 战斗、固定 Tick 和联网同步、横竖屏适配、测试与视觉验收。
+description: 组织多 Agent 制作 2D、2.5D（三维场景）与 3D 游戏。用于玩法剧情、进度引导、数值技能、视听、打击反馈、Godot、Unity 和 Web 游戏开发、PixelJS / PixiJS 等框架选型、MVC 与 ECS 战斗、固定 Tick 和联网同步、PC 与移动端开发、全平台移植、横竖屏与 UI 适配、提示色、文字高亮和多语言自适应、测试与视觉验收。
 ---
 
 # Game Creator
@@ -27,6 +27,12 @@ description: 组织多 Agent 制作 2D、2.5D（三维场景）与 3D 游戏。�
 - **空间与镜头**　按 [2D、2.5D 与 3D](references/dimensions.md) 确认世界维度、可移动轴、投影、判定和遮挡。2.5D 采用真实 3D 场景，用镜头、平面或轨道约束玩法。分开记录美术形式与模拟维度。
 - **目标平台和屏幕**　按 [平台与横竖屏](references/platforms.md) 列首发与移植端、运行容器、目标设备、横屏/竖屏/双向、输入、安全区、视野与性能预算。在最窄和最宽可玩视口验证同一选择。按需运行 [画布预检](scripts/viewport.py)。
 - **反馈与手感**　用 [打击感与操作反馈](references/impact.md) 拆开输入、判定、结果、恢复。为关键动作设计成功、失败和中断反馈，约定时间基准、镜头、音画、触觉和减弱效果方案。先对比可重复的小样再批量制作。
+
+## 适配与移植
+
+- 按目标读 [PC 桌面](references/desktop.md) 或 [移动端](references/mobile.md)。要求 [全平台](references/cross-platform.md) 时先列目标和支持程度，由各端 Agent 用同一条玩家路径检验不同输入、布局、性能和恢复。共用规则与事件，端侧交互按使用场景设计。
+- UI 沿用用户美术母版。需要选色时按 [提示色与辨识](references/palette.md) 给可替换方案。按 [文字排版](references/adaptive-text.md) 用最终语言和字体实测重排，按 [文字变动高亮](references/text-motion.md) 只强调变化字段，支持连续变化和减少动效。选 [引擎 UI 接入点](references/ui-engines.md) 实现。
+- 已有适配故障时直接进 [症状与复查](references/adaptation.md)。可用 [离线界面预检](assets/ui-lab.html) 比较文案和皮肤，用 [布局检查](scripts/layout_check.py) 检查实测边界。最后在目标构建复查视觉、命中和操作结果，区分模拟与实机证据。
 
 ## 按任务读取
 

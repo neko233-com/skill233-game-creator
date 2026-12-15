@@ -15,6 +15,20 @@
 
 维护指南时按引擎与版本记录实测差异。当前三维 Web 案例实际运行的是 Three.js；其他方案提供选型、文档入口和局部验证方法。
 
+## PC、移动端与全平台适配
+
+| 目标 | 建议从这里开始 |
+|---|---|
+| [PC 桌面](skills/game-creator/references/desktop.md) | 窗口、跨屏 DPI、超宽屏、键鼠与手柄、画质、构建和用户数据 |
+| [移动端](skills/game-creator/references/mobile.md) | 刘海、折叠和分屏、软键盘、多指触控、切后台、温控与资源 |
+| [全平台与移植](skills/game-creator/references/cross-platform.md) | 共用规则和端侧能力、账号与存档、跨端兼容、平台交付与验收范围 |
+| [各引擎 UI](skills/game-creator/references/ui-engines.md) | Godot、Unity、Cocos Creator、Unreal 和 Web 的布局、焦点、命中与验证 |
+| [适配问题排查](skills/game-creator/references/adaptation.md) | 从故障现象找复现步骤，导出实测布局检查截字、遮挡和热区冲突 |
+
+**直接试排**　下载后用浏览器打开 [ui-lab.html](skills/game-creator/assets/ui-lab.html)，无需安装依赖。试着把宽度调到 240 px、文字放大到 200%，切换德语或阿拉伯语，连续点 +5、+2、−10，观察 [排版与对齐](skills/game-creator/references/adaptive-text.md) 和 [文字变动高亮](skills/game-creator/references/text-motion.md)。[四套提示色](skills/game-creator/references/palette.md) 都能按用户美术风格改色并导出 JSON。
+
+**检查实际界面**　按 [输入示例](skills/game-creator/references/adaptation.md#布局检查输入) 保存引擎输出，在仓库根目录运行 `python skills/game-creator/scripts/layout_check.py frame.json`。报告列出控件 ID、越界方向和距离、互相遮挡的热区。浏览器试排与矩形检查都需要配合目标构建的视觉和操作验证。
+
 ## 安装
 
 仓库里只有一个 Skill。将 [skills/game-creator](skills/game-creator) 整个目录复制到宿主的技能目录，保留内部结构。以 Codex 为例，可以直接使用以下请求。
@@ -50,6 +64,10 @@ Copy-Item -LiteralPath skills/game-creator -Destination $target -Recurse
 **整项目**　`$game-creator 用 Godot 4 做一款俯视角夜航送信游戏。请派子 Agent 并行做关卡、美术和独立 QA。先实现能投递、失败后可恢复的第一关，给我运行入口和测试结果。`
 
 **跨屏适配**　`$game-creator 用 Unity 做 2.5D 平台跳跃，角色在 3D 场景里沿固定平面移动。首发 Android 竖屏，兼容 PC 横屏。让关卡和 UI 子 Agent 分别检查预警距离与拇指遮挡，再用同一关复测。`
+
+**全平台**　`$game-creator 为现有游戏规划 PC、手机、掌机和 Web 发行。安排子 Agent 分别验证低配手机触控、宽屏键鼠和手柄焦点。用同一关比较引导、结算、存档和异常恢复，列明已测设备和缺口。`
+
+**界面适配**　`$game-creator 保留现有水墨母版，给出三套提示色搭配。修复结算页长译文挤掉按钮的问题，让数值变化局部高亮，复验大字号、横竖屏切换和减少动效。`
 
 **手感**　`$game-creator 调整 3D 动作游戏的轻击、重击、多段、落空和破防。给出可以对照测试的停顿、受击姿势、镜头、音效与触觉参数，验证关闭震屏后仍能分辨结果。`
 

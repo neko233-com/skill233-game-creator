@@ -4,6 +4,8 @@
 
 **[进入 Skill](skills/game-creator/SKILL.md)** · [制作计划模板](skills/game-creator/assets/production-plan.md) · [《灯塔邮差》案例](skills/game-creator/references/lighthouse.md) · [自动化测试](tests/test_skill.py)
 
+[长篇叙事与技术美术](skills/game-creator/references/branch-performance.md) 包含分支路径核验、逐字演出、可拖动时间轴、2D 光照、拟物卡片与后处理验收。可用 [route_check.py](skills/game-creator/scripts/route_check.py) 检查展开后的状态图、死路、不可达节点与最短有效时长。
+
 ## 可玩项目与框架参考
 
 [《绯云录》Web 2.5D 游戏](https://github.com/neko233-com/skill233-game-demo) 在独立公开仓库。它用 Three.js、TypeScript 和 WebSocket 实现三波战斗、引导、技能前后摇、升级与结算。安装本 Skill 或克隆本仓库都不会下载游戏源码、素材与依赖。

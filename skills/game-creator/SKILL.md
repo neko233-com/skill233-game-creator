@@ -56,7 +56,7 @@ description: 多 Agent 制作 2D、2.5D 与 3D 游戏。用于玩法剧情、引
 | 立项、范围、预算、依赖、里程碑、多人分工 | [制作管理](references/production.md) |
 | 玩法、手感、系统、关卡、难度与重复游玩 | [玩法设计](references/gameplay.md) |
 | 世界观、人物动机、对话分支、跳过和后果 | [叙事](references/narrative.md) |
-| 长篇多结局、强制时长、逐字改写、自定义时间轴、高规格 2D 光影、后处理与拟物界面 | [分支演出与技术美术](references/branch-performance.md) |
+| 关卡差异化、长篇多结局、强制时长、逐字改写、自定义时间轴、高规格 2D 光影、后处理与拟物界面 | [分支演出与技术美术](references/branch-performance.md) |
 | 5 分钟、30 分钟、首日、次日及后续玩家进度 | [流程和节奏](references/progression.md) |
 | 第一次成功、提示降级、独立迁移 | [新手引导](references/onboarding.md) |
 | 数值曲线、资源回收、平衡补丁 | [经济与数值](references/balance.md) |
